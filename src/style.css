@@ -1044,6 +1044,37 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink-faint);
 }
 
+/* ── Brand filter tabs ───────────────────────────────────── */
+.brand-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.brand-filter-btn {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+.brand-filter-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.brand-filter-btn.active {
+  color: #0d3340;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 /* Countdown card — Sui banner background.
    Uses high specificity selector so [data-aesthetic="hud"] .card gradient
    doesn't override it. */

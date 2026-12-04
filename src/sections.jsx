@@ -46,7 +46,7 @@ const Icon = {
 // ── Hero ─────────────────────────────────────────────────────
 function HeroAvatar({ name, tagline, avatar }) {
   const a = avatar || {};
-  const src    = a.src || "assets/bard-avatar-v3.jpg";
+  const src    = a.src || "assets/bard-avatar-v4.jpg";
   const scale  = typeof a.scale  === "number" ? a.scale  : 1;
   const x      = typeof a.x      === "number" ? a.x      : 50;
   const y      = typeof a.y      === "number" ? a.y      : 22;
@@ -206,16 +206,16 @@ function Stats() {
 // independently optional — empty values render a clean placeholder.
 function Partnerships() {
   const items = [
-    { name: "Sui Network", logo: "assets/partner-sui.jpg",      href: "https://www.sui.io/" },
-    { name: "Ledger",      logo: "assets/partner-ledger.jpg",     href: "https://www.ledger.com/" },
+    { name: "HP",          logo: "assets/partner-hp.webp",       href: "https://www.hp.com/" },
+    { name: "Sui Network", logo: "assets/partner-sui.jpg",       href: "https://www.sui.io/" },
+    { name: "Ledger",      logo: "assets/partner-ledger.jpg",    href: "https://www.ledger.com/" },
     { name: "Avalanche",   logo: "assets/partner-avalanche.png", href: "https://www.avax.network/" },
     { name: "Full Sail",   logo: "assets/partner-fullsail.jpg",  href: "https://fullsail.finance/" },
-    { name: "Lofi",        logo: "assets/partner-lofi.jpg",     href: "https://lofitheyeti.com/" },
-    { name: "Walrus",      logo: "assets/tool-walrus.png",      href: "https://walrus.xyz/" },
-    { name: "Suiball",     logo: "assets/partner-suiball.jpg",  href: "https://order.suiball.com/" },
-    { name: "Axol",        logo: "assets/partner-axol.jpg",     href: "https://axolcoin.xyz/" },
-    { name: "Doonies",     logo: "assets/partner-doonies.jpg",  href: "https://doonies.xyz/" },
-    { name: "Drip Market", logo: "assets/partner-drip.jpg",     href: "https://beta.drip.market/" },
+    { name: "Lofi",        logo: "assets/partner-lofi.jpg",      href: "https://lofitheyeti.com/" },
+    { name: "Walrus",      logo: "assets/tool-walrus.png",       href: "https://walrus.xyz/" },
+    { name: "Suiball",     logo: "assets/partner-suiball.jpg",   href: "https://order.suiball.com/" },
+    { name: "Axol",        logo: "assets/partner-axol.jpg",      href: "https://axolcoin.xyz/" },
+    { name: "Doonies",     logo: "assets/partner-doonies.jpg",   href: "https://doonies.xyz/" },
   ];
 
   return (
@@ -255,26 +255,22 @@ function Partnerships() {
 
 // ── Featured ─────────────────────────────────────────────────
 function Featured({ count = 4 }) {
-  // Edit titles / tags / meta freely — `id` is the YouTube video ID and
-  // drives both the thumbnail and the embedded player.
   const all = [
-  { id: "Hw20eGD4FW8", tag: "Video", title: "Promotional Ad", meta: ["LEDGER + HIDDENPPF"], desc: "1950s sitcom parody, concept through final cut, translating clear signing into a relatable narrative." },
-  { id: "O7LExFoHQ6c", tag: "Video", title: "Campaign Promo", meta: ["LEDGER"], desc: "Fantasy-genre parody built to make DeFi mechanics digestible through pop-culture storytelling." },
-  { id: "q-KTkXld-P8", tag: "Video", title: "News Broadcast", meta: ["SUI NETWORK"], desc: "Recurring Sui ecosystem news format, produced and hosted to build authority and engagement." },
-  { id: "eQjiCI47z68", tag: "Video", title: "Music Video", meta: ["SUI NETWORK"], desc: "Meme-driven personal narrative built for organic shareability and community reach." },
-  { id: "", tag: "Short", title: "Tabs to Inbox Zero in 60s", meta: ["3.1M views", "TikTok"] },
-  { id: "", tag: "Talk", title: "How I Edit With 47 Tabs Open", meta: ["XOXO Fest"] }];
+  { id: "Hw20eGD4FW8", tag: "Video", title: "Promotional Ad", brand: "Ledger", meta: ["LEDGER + HIDDENPPF"], desc: "1950s sitcom parody, concept through final cut, translating clear signing into a relatable narrative." },
+  { id: "O7LExFoHQ6c", tag: "Video", title: "Campaign Promo", brand: "Ledger", meta: ["LEDGER"], desc: "Fantasy-genre parody built to make DeFi mechanics digestible through pop-culture storytelling." },
+  { id: "q-KTkXld-P8", tag: "Video", title: "News Broadcast", brand: "Sui Network", meta: ["SUI NETWORK"], desc: "Recurring Sui ecosystem news format, produced and hosted to build authority and engagement." },
+  { id: "eQjiCI47z68", tag: "Video", title: "Music Video", brand: "Sui Network", meta: ["SUI NETWORK"], desc: "Meme-driven personal narrative built for organic shareability and community reach." }];
 
-  const items = all.slice(0, count);
+  const brands = ["All", ...Array.from(new Set(all.map(f => f.brand)))];
+  const [activeBrand, setActiveBrand] = React.useState("All");
   const [playing, setPlaying] = React.useState(null);
 
-  // Some YouTube uploads don't have a maxres thumb. Detect failures and
-  // fall back through hqdefault → mqdefault so we never show YouTube's
-  // grey "no thumbnail" placeholder.
+  const filtered = activeBrand === "All" ? all.slice(0, count) : all.filter(f => f.brand === activeBrand);
+
   const onThumbError = (e) => {
     const img = e.currentTarget;
-    if (img.src.includes("maxresdefault")) img.src = img.src.replace("maxresdefault", "hqdefault");else
-    if (img.src.includes("hqdefault")) img.src = img.src.replace("hqdefault", "mqdefault");
+    if (img.src.includes("maxresdefault")) img.src = img.src.replace("maxresdefault", "hqdefault");
+    else if (img.src.includes("hqdefault")) img.src = img.src.replace("hqdefault", "mqdefault");
   };
 
   return (
@@ -283,68 +279,37 @@ function Featured({ count = 4 }) {
         <h2 className="section-title">Long Form Video Samples</h2>
         <a href="https://www.youtube.com/@realbardbard" target="_blank" rel="noopener" className="btn">See More →</a>
       </div>
-      <div className={count >= 3 ? "grid-2" : "grid-2"} style={count === 1 ? { gridTemplateColumns: "1fr" } : undefined}>
-        {items.map((f, i) => {
+      <div className="brand-filters">
+        {brands.map(b =>
+          <button key={b} type="button" className={`brand-filter-btn${activeBrand === b ? " active" : ""}`} onClick={() => { setActiveBrand(b); setPlaying(null); }}>{b}</button>
+        )}
+      </div>
+      <div className="grid-2">
+        {filtered.map((f, i) => {
           const isPlaying = playing === i && f.id;
           return (
-            <div key={i} className="feature-card">
+            <div key={f.id + i} className="feature-card">
               <div className="feature-thumb">
-                {f.id ?
-                isPlaying ?
+                {f.id ? isPlaying ?
                 <>
-                      <iframe
-                    className="yt-iframe"
-                    src={`https://www.youtube.com/embed/${f.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=1`}
-                    title={f.title}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen />
-                  
-                      <a
-                    href={`https://www.youtube.com/watch?v=${f.id}`}
-                    target="_blank"
-                    rel="noopener"
-                    className="yt-escape"
-                    title="Open on YouTube">
-                    
-                        Open on YouTube ↗
-                      </a>
-                    </> :
-
+                  <iframe className="yt-iframe" src={`https://www.youtube.com/embed/${f.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=1`} title={f.title} frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                  <a href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener" className="yt-escape" title="Open on YouTube">Open on YouTube ↗</a>
+                </> :
                 <button type="button" className="thumb-trigger" onClick={() => setPlaying(i)} aria-label={`Play ${f.title}`}>
-                      <img
-                    className="yt-thumb"
-                    src={`https://img.youtube.com/vi/${f.id}/maxresdefault.jpg`}
-                    onError={onThumbError}
-                    alt=""
-                    loading="lazy" />
-                  
-                      <span className="thumb-play"><Icon.Play /></span>
-                    </button> :
-
-
-                <>
-                    <span className="pattern" />
-                    <span className="placeholder-label">thumbnail · drop image here</span>
-                  </>
+                  <img className="yt-thumb" src={`https://img.youtube.com/vi/${f.id}/maxresdefault.jpg`} onError={onThumbError} alt="" loading="lazy" />
+                  <span className="thumb-play"><Icon.Play /></span>
+                </button> :
+                <><span className="pattern" /><span className="placeholder-label">thumbnail · drop image here</span></>
                 }
               </div>
               <div className="feature-body">
                 <span className="badge-e2e">End-to-end</span>
                 <h3 className="feature-title">
-                  {f.id ?
-                  <a href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener" className="title-link">
-                      {f.title}
-                    </a> :
-                  f.title}
+                  {f.id ? <a href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener" className="title-link">{f.title}</a> : f.title}
                 </h3>
                 <div className="feature-meta">
                   {f.meta.map((m, j) =>
-                  <React.Fragment key={j}>
-                      <span>{m}</span>
-                      {j < f.meta.length - 1 && <span>·</span>}
-                    </React.Fragment>
+                    <React.Fragment key={j}><span>{m}</span>{j < f.meta.length - 1 && <span>·</span>}</React.Fragment>
                   )}
                 </div>
                 {f.desc && <p className="feature-desc">{f.desc}</p>}
@@ -360,14 +325,17 @@ function Featured({ count = 4 }) {
 // (the part after youtube.com/shorts/ or youtu.be/) and the card turns
 // into a real thumbnail link. Empty ids render a numbered placeholder.
 function ShortSamples({ count = 4 }) {
-  const items = [
-  { id: "-doE7RJozJc", title: "Demo Reel", desc: "Content creator demo reel 2026: a fast-cut highlight of hosting, comedy, and branded work." },
-  { id: "UpXZxVq-n64", title: "Ledger",  desc: "Problem/solution hook format, optimized to stop the scroll in the first two seconds." },
-  { id: "4cdIKmGMsrU", title: "Sui",     desc: "Personality-driven short built around a relatable hook to drive watch-through." },
-  { id: "ZkE7sWbZvf8", title: "Ledger",  desc: "Product-feature short, framed as a personal recommendation to build trust and drive clicks." }].
-  slice(0, count);
+  const all = [
+  { id: "-doE7RJozJc", title: "Demo Reel", brand: "All Brands", desc: "Content creator demo reel 2026: a fast-cut highlight of hosting, comedy, and branded work." },
+  { id: "UpXZxVq-n64", title: "Ledger",    brand: "Ledger",     desc: "Problem/solution hook format, optimized to stop the scroll in the first two seconds." },
+  { id: "4cdIKmGMsrU", title: "Sui",       brand: "Sui Network", desc: "Personality-driven short built around a relatable hook to drive watch-through." },
+  { id: "ZkE7sWbZvf8", title: "Ledger",    brand: "Ledger",     desc: "Product-feature short, framed as a personal recommendation to build trust and drive clicks." }];
 
+  const brands = ["All", ...Array.from(new Set(all.map(s => s.brand)))];
+  const [activeBrand, setActiveBrand] = React.useState("All");
   const [playing, setPlaying] = React.useState(null);
+
+  const items = activeBrand === "All" ? all.slice(0, count) : all.filter(s => s.brand === activeBrand);
 
   const onThumbError = (e) => {
     const img = e.currentTarget;
@@ -380,38 +348,30 @@ function ShortSamples({ count = 4 }) {
         <h2 className="section-title">Short Form Video Samples</h2>
         <a href="https://www.youtube.com/@realbardbard/shorts" target="_blank" rel="noopener" className="btn">See More →</a>
       </div>
+      <div className="brand-filters">
+        {brands.map(b =>
+          <button key={b} type="button" className={`brand-filter-btn${activeBrand === b ? " active" : ""}`} onClick={() => { setActiveBrand(b); setPlaying(null); }}>{b}</button>
+        )}
+      </div>
       <div className="shorts-grid">
         {items.map((s, i) =>
-        s.id ?
-        <div key={i} className="short-card" onClick={() => setPlaying(playing === i ? null : i)} style={{ cursor: "pointer" }}>
+          <div key={s.id + i} className="short-card" onClick={() => setPlaying(playing === i ? null : i)} style={{ cursor: "pointer" }}>
             {playing === i ?
-            <iframe
-              className="short-embed"
-              src={`https://www.youtube.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1`}
-              allow="autoplay; encrypted-media; fullscreen"
-              allowFullScreen
-              title={s.title} /> :
-            <>
-              <img className="short-thumb-img" src={`https://i.ytimg.com/vi/${s.id}/oardefault.jpg`} onError={onThumbError} alt={s.title} loading="lazy" />
-              <span className="thumb-play"><Icon.Play /></span>
-            </>
+              <iframe className="short-embed" src={`https://www.youtube.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1`} allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={s.title} /> :
+              <>
+                <img className="short-thumb-img" src={`https://i.ytimg.com/vi/${s.id}/oardefault.jpg`} onError={onThumbError} alt={s.title} loading="lazy" />
+                <span className="thumb-play"><Icon.Play /></span>
+              </>
             }
             <div className="short-overlay">
               <span className="badge-e2e">End-to-end</span>
               <span className="short-title-text">{s.title}</span>
               {s.desc && <p className="short-desc">{s.desc}</p>}
             </div>
-          </div> :
-
-        <div key={i} className="short-card short-card--empty">
-            <span className="short-num">{String(i + 1).padStart(2, "0")}</span>
-            <span className="thumb-play"><Icon.Play /></span>
-            <span className="placeholder-label">short · drop link here</span>
           </div>
         )}
       </div>
     </div>);
-
 }
 
 // ── Latest Video ─────────────────────────────────────────────
