@@ -256,16 +256,13 @@ function Partnerships() {
 // ── Featured ─────────────────────────────────────────────────
 function Featured({ count = 4 }) {
   const all = [
-  { id: "Hw20eGD4FW8", tag: "Video", title: "Promotional Ad", brand: "Ledger", meta: ["LEDGER + HIDDENPPF"], desc: "1950s sitcom parody, concept through final cut, translating clear signing into a relatable narrative." },
-  { id: "O7LExFoHQ6c", tag: "Video", title: "Campaign Promo", brand: "Ledger", meta: ["LEDGER"], desc: "Fantasy-genre parody built to make DeFi mechanics digestible through pop-culture storytelling." },
-  { id: "q-KTkXld-P8", tag: "Video", title: "News Broadcast", brand: "Sui Network", meta: ["SUI NETWORK"], desc: "Recurring Sui ecosystem news format, produced and hosted to build authority and engagement." },
-  { id: "eQjiCI47z68", tag: "Video", title: "Music Video", brand: "Sui Network", meta: ["SUI NETWORK"], desc: "Meme-driven personal narrative built for organic shareability and community reach." }];
+  { id: "Hw20eGD4FW8", tag: "Video", title: "Promotional Ad", meta: ["LEDGER + HIDDENPPF"], desc: "1950s sitcom parody, concept through final cut, translating clear signing into a relatable narrative." },
+  { id: "O7LExFoHQ6c", tag: "Video", title: "Campaign Promo", meta: ["LEDGER"], desc: "Fantasy-genre parody built to make DeFi mechanics digestible through pop-culture storytelling." },
+  { id: "q-KTkXld-P8", tag: "Video", title: "News Broadcast", meta: ["SUI NETWORK"], desc: "Recurring Sui ecosystem news format, produced and hosted to build authority and engagement." },
+  { id: "eQjiCI47z68", tag: "Video", title: "Music Video", meta: ["SUI NETWORK"], desc: "Meme-driven personal narrative built for organic shareability and community reach." }];
 
-  const brands = ["All", ...Array.from(new Set(all.map(f => f.brand)))];
-  const [activeBrand, setActiveBrand] = React.useState("All");
+  const items = all.slice(0, count);
   const [playing, setPlaying] = React.useState(null);
-
-  const filtered = activeBrand === "All" ? all.slice(0, count) : all.filter(f => f.brand === activeBrand);
 
   const onThumbError = (e) => {
     const img = e.currentTarget;
@@ -279,16 +276,11 @@ function Featured({ count = 4 }) {
         <h2 className="section-title">Long Form Video Samples</h2>
         <a href="https://www.youtube.com/@realbardbard" target="_blank" rel="noopener" className="btn">See More →</a>
       </div>
-      <div className="brand-filters">
-        {brands.map(b =>
-          <button key={b} type="button" className={`brand-filter-btn${activeBrand === b ? " active" : ""}`} onClick={() => { setActiveBrand(b); setPlaying(null); }}>{b}</button>
-        )}
-      </div>
       <div className="grid-2">
-        {filtered.map((f, i) => {
+        {items.map((f, i) => {
           const isPlaying = playing === i && f.id;
           return (
-            <div key={f.id + i} className="feature-card">
+            <div key={i} className="feature-card">
               <div className="feature-thumb">
                 {f.id ? isPlaying ?
                 <>
@@ -325,17 +317,13 @@ function Featured({ count = 4 }) {
 // (the part after youtube.com/shorts/ or youtu.be/) and the card turns
 // into a real thumbnail link. Empty ids render a numbered placeholder.
 function ShortSamples({ count = 4 }) {
-  const all = [
-  { id: "-doE7RJozJc", title: "Demo Reel", brand: "All Brands", desc: "Content creator demo reel 2026: a fast-cut highlight of hosting, comedy, and branded work." },
-  { id: "UpXZxVq-n64", title: "Ledger",    brand: "Ledger",     desc: "Problem/solution hook format, optimized to stop the scroll in the first two seconds." },
-  { id: "4cdIKmGMsrU", title: "Sui",       brand: "Sui Network", desc: "Personality-driven short built around a relatable hook to drive watch-through." },
-  { id: "ZkE7sWbZvf8", title: "Ledger",    brand: "Ledger",     desc: "Product-feature short, framed as a personal recommendation to build trust and drive clicks." }];
+  const items = [
+  { id: "-doE7RJozJc", title: "Demo Reel", desc: "Content creator demo reel 2026: a fast-cut highlight of hosting, comedy, and branded work." },
+  { id: "UpXZxVq-n64", title: "Ledger",    desc: "Problem/solution hook format, optimized to stop the scroll in the first two seconds." },
+  { id: "4cdIKmGMsrU", title: "Sui",       desc: "Personality-driven short built around a relatable hook to drive watch-through." },
+  { id: "ZkE7sWbZvf8", title: "Ledger",    desc: "Product-feature short, framed as a personal recommendation to build trust and drive clicks." }].slice(0, count);
 
-  const brands = ["All", ...Array.from(new Set(all.map(s => s.brand)))];
-  const [activeBrand, setActiveBrand] = React.useState("All");
   const [playing, setPlaying] = React.useState(null);
-
-  const items = activeBrand === "All" ? all.slice(0, count) : all.filter(s => s.brand === activeBrand);
 
   const onThumbError = (e) => {
     const img = e.currentTarget;
@@ -348,14 +336,9 @@ function ShortSamples({ count = 4 }) {
         <h2 className="section-title">Short Form Video Samples</h2>
         <a href="https://www.youtube.com/@realbardbard/shorts" target="_blank" rel="noopener" className="btn">See More →</a>
       </div>
-      <div className="brand-filters">
-        {brands.map(b =>
-          <button key={b} type="button" className={`brand-filter-btn${activeBrand === b ? " active" : ""}`} onClick={() => { setActiveBrand(b); setPlaying(null); }}>{b}</button>
-        )}
-      </div>
       <div className="shorts-grid">
         {items.map((s, i) =>
-          <div key={s.id + i} className="short-card" onClick={() => setPlaying(playing === i ? null : i)} style={{ cursor: "pointer" }}>
+          <div key={i} className="short-card" onClick={() => setPlaying(playing === i ? null : i)} style={{ cursor: "pointer" }}>
             {playing === i ?
               <iframe className="short-embed" src={`https://www.youtube.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1`} allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={s.title} /> :
               <>

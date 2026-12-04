@@ -19,7 +19,7 @@ function Mascot() {
       </svg>
       {/* The swinging element — character + ball */}
       <div className="mascot-payload">
-        <img src="assets/mascot-wreckingball-v2.jpg" alt="Bard Bard" />
+        <img src="assets/mascot-wreckingball.jpg" alt="Bard Bard" />
       </div>
     </div>);
 }
